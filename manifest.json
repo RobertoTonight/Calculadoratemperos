@@ -1,0 +1,18 @@
+{
+  "name": "Calculadora de Temperos Caseiros",
+  "short_name": "Temperos",
+  "description": "Calculadora proporcional de receitas de temperos caseiros e tempos de armazenamento.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#2e7d32",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
