@@ -1,12 +1,12 @@
 {
-  "name": "Calculadora de Temperos Caseiros",
-  "short_name": "Temperos",
-  "description": "Calculadora proporcional de receitas de temperos caseiros e tempos de armazenamento.",
+  "name": "Culinarc • Receitas & Temperos",
+  "short_name": "Culinarc",
+  "description": "Central de receitas (Air Fryer, Italiana, Americana) com box da Calculadora de Temperos integrado.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f6f5",
-  "theme_color": "#2e7d32",
-  "orientation": "portrait",
+  "background_color": "#eceeed",
+  "theme_color": "#2e6f34",
+  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "icon.svg",

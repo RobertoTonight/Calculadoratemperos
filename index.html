@@ -1,639 +1,2033 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#2e7d32">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Temperos">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <link rel="apple-touch-icon" href="icon.svg">
-    <title>Calculadora de Temperos Caseiros</title>
-    <style>
-        :root {
-            --primary: #2e7d32;
-            --primary-light: #e8f5e9;
-            --primary-dark: #1b5e20;
-            --bg: #f4f6f5;
-            --card: #ffffff;
-            --text: #2c3e50;
-            --border: #dce4ec;
-            --fridge-bg: #e3f2fd;
-            --fridge-text: #0d47a1;
-            --freezer-bg: #e0f7fa;
-            --freezer-text: #006064;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culinarc • Receitas & Calculadora de Temperos</title>
+  <style>
+    :root {
+      --bg-page: #eceeed;
+      --bg-card: #ffffff;
+      --bg-muted: #f4f6f5;
+      --primary: #2e6f34;
+      --primary-hover: #245929;
+      --slate-btn: #546874;
+      --slate-btn-hover: #445560;
+      --text-main: #1f2923;
+      --text-sub: #5f6c64;
+      --text-muted: #7c8780;
+      --border: #dfe5e1;
+      --green-soft: #e3f0e5;
+      --green-text: #1f5c27;
+      --blue-soft: #e4f0fb;
+      --blue-text: #1c588c;
+      --cyan-soft: #e1f5f8;
+      --cyan-text: #166573;
+      --amber-soft: #fff8dc;
+      --amber-border: #f3de8a;
+      --amber-text: #6b5200;
+      --rose-box: #fbf6f7;
+      --rose-border: #ebd7dc;
+    }
 
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 16px;
-            display: flex;
-            justify-content: center;
-            -webkit-tap-highlight-color: transparent;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 620px;
-            padding-bottom: 30px;
-        }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 12px 44px;
+    }
 
-        header {
-            text-align: center;
-            margin-bottom: 18px;
-        }
+    .culinarc-shell {
+      max-width: 960px;
+      margin: 0 auto;
+    }
 
-        header h1 {
-            color: var(--primary-dark);
-            margin: 0 0 6px 0;
-            font-size: 1.55rem;
-        }
+    .hub-topbar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-        header p {
-            margin: 0;
-            color: #666;
-            font-size: 0.92rem;
-        }
+    .hub-brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .install-banner {
-            display: none;
-            background: #1b5e20;
-            color: white;
-            padding: 12px 16px;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-        }
+    .hub-brand p {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
 
-        .install-banner button {
-            background: #ffffff;
-            color: #1b5e20;
-            padding: 8px 14px;
-            font-size: 0.9rem;
-            white-space: nowrap;
-        }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
-        .controls {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
 
-        select, button, input, textarea {
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            font-size: 1rem;
-        }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
 
-        select {
-            flex: 1;
-            min-width: 200px;
-            background-color: var(--card);
-            font-weight: 600;
-            color: var(--text);
-        }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
 
-        button {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
+    @media (max-width: 820px) {
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
-        button:hover { background-color: var(--primary-dark); }
-        button.secondary { background-color: #607d8b; }
-        button.secondary:hover { background-color: #455a64; }
-        button.danger { background-color: #d32f2f; padding: 6px 12px; font-size: 0.85rem; }
+    /* Boxzinho da Calculadora de Temperos dentro do Culinarc */
+    .calc-box-wrapper {
+      background: #f5f7f6;
+      border: 1.5px solid #c9d5cd;
+      border-radius: 16px;
+      padding: 14px 12px 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
 
-        .card {
-            background: var(--card);
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-            margin-bottom: 16px;
-        }
+    .calc-box-badge-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
 
-        .info-bar {
-            display: flex;
-            justify-content: space-between;
-            background: var(--primary-light);
-            color: var(--primary-dark);
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 14px;
-            font-weight: 600;
-            font-size: 0.92rem;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+    .box-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--green-text);
+      background: var(--green-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
 
-        .storage-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
+    .toggle-collapse-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
 
-        @media (max-width: 480px) {
-            .storage-grid { grid-template-columns: 1fr; }
-        }
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
 
-        .storage-box {
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            line-height: 1.4;
-        }
+    .header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
 
-        .storage-fridge {
-            background-color: var(--fridge-bg);
-            color: var(--fridge-text);
-            border-left: 4px solid #1976d2;
-        }
+    .header p {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.35;
+    }
 
-        .storage-freezer {
-            background-color: var(--freezer-bg);
-            color: var(--freezer-text);
-            border-left: 4px solid #0097a7;
-        }
+    .controls-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
 
-        .storage-box strong {
-            display: block;
-            margin-bottom: 4px;
-            font-size: 0.92rem;
-        }
+    .select-wrapper {
+      position: relative;
+      width: 100%;
+    }
 
-        .tip {
-            font-size: 0.85rem;
-            color: #555;
-            margin-bottom: 12px;
-            background: #fff8e1;
-            padding: 8px 12px;
-            border-left: 4px solid #ffb300;
-            border-radius: 4px;
-        }
+    select#recipeSelect {
+      width: 100%;
+      padding: 10px 32px 10px 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1.5px solid #2b352f;
+      border-radius: 8px;
+      appearance: none;
+      cursor: pointer;
+      outline: none;
+    }
 
-        .ingredient-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-            gap: 10px;
-        }
+    .select-arrow {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-sub);
+      font-size: 0.78rem;
+    }
 
-        .ingredient-row:last-child { border-bottom: none; }
+    .badge-base {
+      background-color: var(--slate-btn);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+    }
 
-        .ing-name {
-            flex: 1;
-            font-weight: 500;
-        }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-        .ing-input-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+    .btn-add {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-        .ing-input {
-            width: 85px;
-            text-align: right;
-            font-weight: bold;
-            color: var(--primary-dark);
-            border: 1px solid #bbb;
-            padding: 6px 8px;
-        }
+    .btn-add:hover {
+      background-color: var(--primary-hover);
+    }
 
-        .ing-input:focus {
-            outline: none;
-            border-color: var(--primary);
-            background-color: var(--primary-light);
-        }
+    .btn-secondary-sm {
+      background-color: #ffffff;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-        .ing-unit {
-            width: 95px;
-            font-size: 0.85rem;
-            color: #666;
-        }
+    .main-card {
+      background-color: var(--bg-card);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
 
-        .instructions {
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
+    .summary-banner {
+      background-color: var(--green-soft);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-bottom: 11px;
+      color: var(--green-text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
-        .conservation-tips {
-            margin-top: 12px;
-            background: #f8f9fa;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            color: #444;
-        }
+    .validity-card {
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 9px;
+      border-left: 4px solid transparent;
+    }
 
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
-            z-index: 100;
-        }
+    .validity-fridge {
+      background-color: var(--blue-soft);
+      border-left-color: #2b7bb9;
+      color: var(--blue-text);
+    }
 
-        .modal.active { display: flex; }
+    .validity-freezer {
+      background-color: var(--cyan-soft);
+      border-left-color: #1c8598;
+      color: var(--cyan-text);
+    }
 
-        .modal-content {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 520px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
+    .validity-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
 
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.88rem; }
-        .form-group input, .form-group textarea { width: 100%; }
-        
-        .new-ing-row {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-    </style>
+    .validity-desc {
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .tip-box {
+      background-color: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid #e0b219;
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin: 11px 0 13px;
+      font-size: 0.8rem;
+      color: var(--amber-text);
+      line-height: 1.38;
+    }
+
+    .ingredients-list {
+      border-top: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .ingredient-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ingredient-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .qty-input {
+      width: 74px;
+      padding: 6px 8px;
+      text-align: right;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1e6b34;
+      background-color: #ffffff;
+      border: 1.5px solid #c5d1ca;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    .unit-label {
+      min-width: 76px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .section-block {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #7a2328;
+      margin-bottom: 6px;
+    }
+
+    .section-text {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .storage-box {
+      background-color: var(--rose-box);
+      border: 1px solid var(--rose-border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-top: 12px;
+    }
+
+    /* Coluna de Receitas do Culinarc */
+    .recipes-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-col-header {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .section-col-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-col-header p {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .recipe-hub-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .recipe-hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-muted);
+      color: var(--primary);
+    }
+
+    .meta-tag {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .recipe-hub-card h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .recipe-hub-card p {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      line-height: 1.42;
+      margin-bottom: 6px;
+    }
+
+    .recipe-hub-step {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      background: var(--bg-muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      line-height: 1.38;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 18, 0.55);
+      z-index: 1000;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 12px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-card h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      border: 1px solid #cbd5cf;
+      border-radius: 7px;
+    }
+
+    textarea.form-control {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .ing-builder-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 0.8fr auto;
+      gap: 6px;
+      margin-bottom: 7px;
+      align-items: center;
+    }
+
+    .btn-add-ing {
+      width: 100%;
+      background-color: var(--slate-btn);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-remove-ing {
+      background: #f3e4e4;
+      color: #9e2a2b;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-cancel {
+      background-color: var(--slate-btn);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .counter-pill {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .collapsed-body {
+      display: none;
+    }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2e6f34" />
 </head>
 <body>
-
-<div class="container">
-    <header>
-        <h1>🌿 Calculadora de Temperos</h1>
-        <p>Ajuste proporções pelo que você tem em casa e consulte validades</p>
-    </header>
-
-    <div class="install-banner" id="installBanner">
-        <span>📲 Instalar como aplicativo no dispositivo</span>
-        <button id="installBtn">Instalar App</button>
+  <div class="culinarc-shell">
+    <div class="hub-topbar">
+      <div class="hub-brand">
+        <h1>🍳 Culinarc</h1>
+        <p>Central de receitas com o box da Calculadora de Temperos integrado</p>
+      </div>
+      <div class="filter-pills" id="categoryPills">
+        <button type="button" class="pill-btn active" data-cat="Todas">Todas</button>
+        <button type="button" class="pill-btn" data-cat="Air Fryer">Air Fryer</button>
+        <button type="button" class="pill-btn" data-cat="Italiana">Italiana</button>
+        <button type="button" class="pill-btn" data-cat="Americana">Americana</button>
+        <button type="button" class="pill-btn" data-cat="Temperos & Bases">Temperos & Bases</button>
+      </div>
     </div>
 
-    <div class="controls">
-        <select id="recipeSelect" onchange="loadRecipe()"></select>
-        <button onclick="resetMultiplier()" class="secondary">Base (1x)</button>
-        <button onclick="openModal()">+ Nova Receita</button>
+    <div class="hub-grid">
+      <!-- Boxzinho da Calculadora de Temperos dentro do Culinarc -->
+      <aside class="calc-box-wrapper" id="calcBox" aria-label="Box da Calculadora de Temperos">
+        <div class="calc-box-badge-top">
+          <span class="box-tag">Box • Calculadora de Temperos</span>
+          <button type="button" class="toggle-collapse-btn" id="toggleBoxBtn">Minimizar</button>
+        </div>
+
+        <div id="calcBoxContent">
+          <div class="header">
+            <h2>🌿 Calculadora de Temperos</h2>
+            <p>Ajuste proporções pelo que você tem em casa e consulte validades</p>
+          </div>
+
+          <div class="controls-top">
+            <div class="select-wrapper">
+              <select id="recipeSelect" aria-label="Selecionar receita de tempero"></select>
+              <span class="select-arrow">▼</span>
+            </div>
+            <button type="button" class="badge-base" id="resetScaleBtn" title="Clique para voltar à proporção Base (1x)">
+              Base (1x)
+            </button>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-add" id="openModalBtn">+ Nova Receita</button>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="counter-pill" id="recipeCountLabel">25 temperos</span>
+              <button type="button" class="btn-secondary-sm" id="restoreDefaultBtn">Restaurar</button>
+            </div>
+          </div>
+
+          <div class="main-card">
+            <div class="summary-banner">
+              <div id="proportionText">⚖️ Proporção: 1x</div>
+              <div id="yieldText">🧊 Rende aprox.: 7 cubos / porções</div>
+            </div>
+
+            <div class="validity-card validity-fridge">
+              <div class="validity-title">❄️ Na Geladeira</div>
+              <div class="validity-desc" id="fridgeText"></div>
+            </div>
+
+            <div class="validity-card validity-freezer">
+              <div class="validity-title">🧊 No Freezer / Congelador</div>
+              <div class="validity-desc" id="freezerText"></div>
+            </div>
+
+            <div class="tip-box">
+              💡 <strong>Cálculo Automático:</strong> Altere qualquer quantidade abaixo (ex: mude a cebola para 2) e o restante será recalculado na hora.
+            </div>
+
+            <div class="ingredients-list" id="ingredientsContainer"></div>
+
+            <div class="section-block">
+              <div class="section-title">🍲 Modo de Preparo:</div>
+              <div class="section-text" id="prepText"></div>
+            </div>
+
+            <div class="storage-box">
+              <div class="section-title">🛡️ Dicas de Armazenamento e Segurança:</div>
+              <div class="section-text" id="storageText"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Lista de Receitas do Culinarc -->
+      <section class="recipes-column" id="recipesListColumn">
+        <div class="section-col-header">
+          <h3>📖 Receitas no Culinarc</h3>
+          <p>Filtre por estilo (Air Fryer, Italiana, Americana) enquanto ajusta seus temperos no box ao lado.</p>
+        </div>
+        <div id="catalogCardsContainer"></div>
+      </section>
     </div>
+  </div>
 
-    <div class="card">
-        <div class="info-bar">
-            <span>⚖️ Proporção: <strong id="multiplierDisplay">1x</strong></span>
-            <span>🧊 Rende aprox.: <strong id="yieldDisplay">7 cubos</strong></span>
+  <!-- Modal Adicionar Nova Receita -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 id="modalTitle">Adicionar Nova Receita</h2>
+      <form id="newRecipeForm">
+        <div class="form-group">
+          <label for="newName">Nome da Receita</label>
+          <input type="text" id="newName" class="form-control" placeholder="Ex: Pasta de Alho Assado" required />
         </div>
 
-        <div class="storage-grid">
-            <div class="storage-box storage-fridge">
-                <strong>❄️ Na Geladeira</strong>
-                <span id="fridgeDisplay">7 a 10 dias</span>
-            </div>
-            <div class="storage-box storage-freezer">
-                <strong>🧊 No Freezer / Congelador</strong>
-                <span id="freezerDisplay">Até 3 meses</span>
-            </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="newYield">Rendimento Base (cubos/porções)</label>
+            <input type="number" step="any" min="0.5" id="newYield" class="form-control" value="8" required />
+          </div>
+          <div class="form-group">
+            <label for="newFridge">Validade Geladeira</label>
+            <input type="text" id="newFridge" class="form-control" value="7 a 10 dias" required />
+          </div>
         </div>
 
-        <div class="tip">
-            💡 <strong>Cálculo Automático:</strong> Altere qualquer quantidade abaixo (ex: mude a cebola para <strong>2</strong>) e o restante será recalculado na hora.
+        <div class="form-group">
+          <label for="newFreezer">Validade Freezer</label>
+          <input type="text" id="newFreezer" class="form-control" value="Até 3 meses" required />
         </div>
 
-        <div id="ingredientsList"></div>
-
-        <div class="instructions">
-            <strong>🥣 Modo de Preparo:</strong>
-            <p id="recipeInstructions" style="margin: 6px 0 12px 0;"></p>
-            
-            <div class="conservation-tips">
-                <strong>🛡️ Dicas de Armazenamento e Segurança:</strong>
-                <p id="recipeStorageTips" style="margin: 6px 0 0 0;"></p>
-            </div>
+        <div class="form-group">
+          <label>Ingredientes (Receita Base 1x)</label>
+          <div id="builderIngredients"></div>
+          <button type="button" class="btn-add-ing" id="addIngRowBtn">+ Adicionar Ingrediente</button>
         </div>
-        
-        <div style="margin-top: 16px; text-align: right;" id="deleteBtnContainer"></div>
+
+        <div class="form-group">
+          <label for="newPrep">Modo de Preparo</label>
+          <textarea id="newPrep" class="form-control" placeholder="Como bater ou misturar..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="newStorage">Dicas de Armazenamento</label>
+          <textarea id="newStorage" class="form-control" placeholder="Recipientes ideais, cuidados com oxidação..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancelModalBtn">Cancelar</button>
+          <button type="submit" class="btn-save">Salvar Receita</button>
+        </div>
+      </form>
     </div>
-</div>
+  </div>
 
-<!-- Modal para Adicionar Receita -->
-<div class="modal" id="recipeModal">
-    <div class="modal-content">
-        <h3 style="margin-top:0;">Adicionar Nova Receita</h3>
-        <div class="form-group">
-            <label>Nome da Receita</label>
-            <input type="text" id="newName" placeholder="Ex: Pasta de Alho Assado">
-        </div>
-        <div class="form-group" style="display:flex; gap:10px;">
-            <div style="flex:1;">
-                <label>Rendimento Base (cubos/porções)</label>
-                <input type="number" id="newYield" value="8">
-            </div>
-            <div style="flex:1;">
-                <label>Validade Geladeira</label>
-                <input type="text" id="newFridge" placeholder="Ex: 7 a 10 dias" value="7 a 10 dias">
-            </div>
-        </div>
-        <div class="form-group">
-            <label>Validade Freezer</label>
-            <input type="text" id="newFreezer" placeholder="Ex: Até 3 meses" value="Até 3 meses">
-        </div>
-        
-        <label style="font-weight:600; font-size:0.88rem; display:block; margin-bottom:6px;">Ingredientes (Receita Base 1x)</label>
-        <div id="newIngredientsContainer"></div>
-        <button type="button" class="secondary" onclick="addIngredientField()" style="width:100%; margin-bottom:12px; font-size:0.9rem;">+ Adicionar Ingrediente</button>
+  <script>
+    const INITIAL_RECIPES = [
+  {
+    "id": "tempero-verde-caseiro",
+    "name": "1. Tempero Verde Caseiro",
+    "yield": 7,
+    "yieldLabel": "cubos / porções",
+    "fridge": "7 a 10 dias (ou até 15 dias com 1 col. chá de sal)",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Alho",
+        "qty": 4,
+        "unit": "dentes"
+      },
+      {
+        "name": "Cebola média",
+        "qty": 0.5,
+        "unit": "unidade(s)"
+      },
+      {
+        "name": "Pimenta-de-cheiro",
+        "qty": 2,
+        "unit": "unidades"
+      },
+      {
+        "name": "Raspas de limão",
+        "qty": 1,
+        "unit": "limão(ões)"
+      },
+      {
+        "name": "Pimenta-do-reino em grãos",
+        "qty": 1,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Cheiro-verde picado",
+        "qty": 1,
+        "unit": "xícara(s)"
+      },
+      {
+        "name": "Azeite",
+        "qty": 100,
+        "unit": "ml"
+      }
+    ],
+    "prep": "Coloque todos os ingredientes no processador ou liquidificador e bata até formar uma pastinha homogênea. Use no arroz, feijão, carnes e refogados do dia a dia.",
+    "storage": "Na geladeira: pote de vidro esterilizado com um fio de azeite cobrindo a superfície para não escurecer. No freezer: congele em forminhas de gelo por 4h a 6h e transfira os cubos para um saco ziploc."
+  },
+  {
+    "id": "tempero-defumado-bacon",
+    "name": "2. Tempero Defumado com Bacon",
+    "yield": 10,
+    "yieldLabel": "cubos / porções",
+    "fridge": "Até 15 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Alho",
+        "qty": 5,
+        "unit": "dentes"
+      },
+      {
+        "name": "Cebola média",
+        "qty": 0.5,
+        "unit": "unidade(s)"
+      },
+      {
+        "name": "Páprica defumada",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      },
+      {
+        "name": "Bacon sem couro em cubos",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Azeite",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Sal (comece com pouco)",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Processe o alho, a cebola, a páprica, o azeite e um pouco de sal. Acrescente o bacon em cubos por último e pulse algumas vezes para manter pedacinhos. Ideal para feijão e cozidos.",
+    "storage": "Como leva bacon curado e sal, dura um pouco mais na geladeira em pote hermético. Para congelar, molde em placa fina dentro de saco ziploc, marque os quadradinhos com as costas de uma faca e leve ao freezer."
+  },
+  {
+    "id": "mirepoix-pratico",
+    "name": "3. Mirepoix Prático (Base Aromática)",
+    "yield": 12,
+    "yieldLabel": "cubos / porções",
+    "fridge": "5 a 7 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Cebola grande",
+        "qty": 1,
+        "unit": "unidade(s)"
+      },
+      {
+        "name": "Cenouras médias",
+        "qty": 2,
+        "unit": "unidades"
+      },
+      {
+        "name": "Talos de salsão",
+        "qty": 2,
+        "unit": "talos"
+      },
+      {
+        "name": "Óleo",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      }
+    ],
+    "prep": "Processe a cebola, as cenouras e o salsão juntamente com o óleo até ficar bem triturado. Use como base aromática para refogar carnes, sopas, molhos e ensopados.",
+    "storage": "Por conter vegetais frescos ricos em água e nenhum sal, fermenta mais rápido na geladeira (use colher sempre limpa e seca). Excelente para porcionar em formas de gelo e congelar."
+  },
+  {
+    "id": "pasta-de-alho-assado",
+    "name": "4. Pasta de Alho Assado",
+    "yield": 8,
+    "yieldLabel": "cubos / porções",
+    "fridge": "10 a 14 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Cabeças de alho inteiras",
+        "qty": 3,
+        "unit": "unidades"
+      },
+      {
+        "name": "Azeite extravirgem",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Ramos de tomilho fresco",
+        "qty": 3,
+        "unit": "ramos"
+      },
+      {
+        "name": "Sal fino",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Corte o topo das cabeças de alho, regue com metade do azeite, junte o tomilho, embrulhe em papel-alumínio e asse a 180 °C por 35 a 40 minutos até ficar macio. Esprema os dentes, junte o restante do azeite e o sal e amasse ou pulse até virar pasta cremosa.",
+    "storage": "Guarde em pote de vidro bem fechado na geladeira coberto por uma fina camada de azeite. Ótima para pães, carnes, purês e finalização de massas."
+  },
+  {
+    "id": "pasta-de-alho-e-sal-diario",
+    "name": "5. Tempero de Alho e Sal Clássico",
+    "yield": 16,
+    "yieldLabel": "cubos / porções",
+    "fridge": "Até 30 dias",
+    "freezer": "Até 4 meses",
+    "ingredients": [
+      {
+        "name": "Dentes de alho descascados",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Sal refinado ou grosso",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Óleo ou azeite",
+        "qty": 30,
+        "unit": "ml"
+      }
+    ],
+    "prep": "Triture o alho com o sal e o óleo no processador ou pilão até obter uma pasta uniforme e densa. Evite excesso de líquido para manter boa conservação.",
+    "storage": "Mantenha em pote hermético limpo e seco na geladeira. O teor de sal ajuda a prolongar a durabilidade; use sempre colher seca ao retirar."
+  },
+  {
+    "id": "marinada-ervas-finas-carnes",
+    "name": "6. Marinada de Ervas Finas para Carnes",
+    "yield": 6,
+    "yieldLabel": "porções",
+    "fridge": "5 a 7 dias",
+    "freezer": "Até 2 meses",
+    "ingredients": [
+      {
+        "name": "Azeite extravirgem",
+        "qty": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Vinho branco seco",
+        "qty": 40,
+        "unit": "ml"
+      },
+      {
+        "name": "Alho picado",
+        "qty": 3,
+        "unit": "dentes"
+      },
+      {
+        "name": "Alecrim fresco",
+        "qty": 1,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Tomilho fresco",
+        "qty": 1,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Folhas de louro",
+        "qty": 2,
+        "unit": "unidades"
+      }
+    ],
+    "prep": "Misture bem o azeite, o vinho, o alho, o alecrim, o tomilho e o louro quebrado. Deixe descansar por 30 minutos para infundir os aromas antes de marinar carnes suínas, bovinas, aves ou cordeiro.",
+    "storage": "Conserva-se na geladeira em vidro fechado por até 7 dias. Se for congelar, divida em porções para descongelar direto na carne."
+  },
+  {
+    "id": "tempero-cuchá-vinagreira",
+    "name": "7. Base Aromática de Vinagreira e Cheiro-Verde",
+    "yield": 8,
+    "yieldLabel": "cubos / porções",
+    "fridge": "5 a 7 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Folhas de vinagreira lavadas",
+        "qty": 1,
+        "unit": "maço"
+      },
+      {
+        "name": "Cheiro-verde (coentro e cebolinha)",
+        "qty": 1,
+        "unit": "xícara(s)"
+      },
+      {
+        "name": "Alho",
+        "qty": 4,
+        "unit": "dentes"
+      },
+      {
+        "name": "Cebola média",
+        "qty": 0.5,
+        "unit": "unidade(s)"
+      },
+      {
+        "name": "Azeite ou óleo",
+        "qty": 4,
+        "unit": "colher(es) sopa"
+      }
+    ],
+    "prep": "Pique grosseiramente a vinagreira, o cheiro-verde, a cebola e o alho. Bata no processador com o azeite até formar uma pasta verde vibrante e aromática.",
+    "storage": "Guarde na geladeira em pote de vidro fechado por até 7 dias ou congele em cubos para refogados, peixes, aves e preparações regionais."
+  },
+  {
+    "id": "pasta-pimenta-cheiro-coentro",
+    "name": "8. Pasta de Pimenta-de-Cheiro e Coentro",
+    "yield": 8,
+    "yieldLabel": "cubos / porções",
+    "fridge": "10 a 14 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Pimentas-de-cheiro sem sementes",
+        "qty": 6,
+        "unit": "unidades"
+      },
+      {
+        "name": "Coentro fresco com talos tenros",
+        "qty": 0.75,
+        "unit": "xícara(s)"
+      },
+      {
+        "name": "Alho",
+        "qty": 3,
+        "unit": "dentes"
+      },
+      {
+        "name": "Azeite extravirgem",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Vinagre ou suco de limão",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      }
+    ],
+    "prep": "Bata todos os ingredientes no processador ou liquidificador até atingir consistência de pasta lisa e aromática, com aroma marcante e ardência suave.",
+    "storage": "Armazene em vidro esterilizado na geladeira com um fio de azeite no topo ou congele em forminhas de gelo."
+  },
+  {
+    "id": "chimichurri-fresco-pasta",
+    "name": "9. Chimichurri Fresco em Pasta",
+    "yield": 10,
+    "yieldLabel": "porções",
+    "fridge": "10 a 15 dias",
+    "freezer": "Até 2 meses",
+    "ingredients": [
+      {
+        "name": "Salsinha fresca picada",
+        "qty": 1,
+        "unit": "xícara(s)"
+      },
+      {
+        "name": "Orégano (fresco ou seco)",
+        "qty": 1.5,
+        "unit": "colher (sopa)"
+      },
+      {
+        "name": "Alho picadinho",
+        "qty": 3,
+        "unit": "dentes"
+      },
+      {
+        "name": "Vinagre de vinho tinto",
+        "qty": 3,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Azeite extravirgem",
+        "qty": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "Pimenta calabresa",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Misture a salsinha, o orégano, o alho e a pimenta calabresa. Incorpore o vinagre e o azeite mexendo bem ou pulsando rapidamente no processador para manter textura rústica.",
+    "storage": "Mantenha na geladeira em pote de vidro fechado. Ideal para carnes assadas, grelhados, legumes na brasa e sanduíches."
+  },
+  {
+    "id": "pesto-manjericao-tradicional",
+    "name": "10. Pesto de Manjericão Clássico",
+    "yield": 8,
+    "yieldLabel": "porções",
+    "fridge": "5 a 7 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Folhas de manjericão fresco",
+        "qty": 2,
+        "unit": "xícara(s)"
+      },
+      {
+        "name": "Queijo parmesão ralado",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Castanhas ou nozes/pinolis",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Alho",
+        "qty": 1,
+        "unit": "dente(s)"
+      },
+      {
+        "name": "Azeite extravirgem",
+        "qty": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "Sal",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Triture o alho, as castanhas e as folhas de manjericão com parte do azeite. Transfira para uma tigela, misture o parmesão ralado, o sal e o restante do azeite até ficar cremoso.",
+    "storage": "Cubra a superfície com azeite e filme plástico rente na geladeira por até 7 dias. Para congelar por até 3 meses, armazene sem o queijo e adicione na hora do uso."
+  },
+  {
+    "id": "pasta-cebola-caramelizada-base",
+    "name": "11. Pasta de Cebola Refogada para Bases",
+    "yield": 10,
+    "yieldLabel": "cubos / porções",
+    "fridge": "7 a 10 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Cebolas médias picadas",
+        "qty": 4,
+        "unit": "unidades"
+      },
+      {
+        "name": "Manteiga ou azeite",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Alho picado",
+        "qty": 3,
+        "unit": "dentes"
+      },
+      {
+        "name": "Sal",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Refogue a cebola na manteiga ou azeite em fogo baixo até ficar bem macia e levemente dourada. Junte o alho e o sal por 1 minuto, deixe esfriar e triture até virar pasta.",
+    "storage": "Guarde na geladeira em pote fechado por até 10 dias ou congele em porções para acelerar molhos, ragus, carnes e refogados."
+  },
+  {
+    "id": "tempero-limao-ervas-aves-peixes",
+    "name": "12. Tempero Cítrico de Limão e Ervas",
+    "yield": 6,
+    "yieldLabel": "porções",
+    "fridge": "5 a 7 dias",
+    "freezer": "Até 2 meses",
+    "ingredients": [
+      {
+        "name": "Raspas de limão",
+        "qty": 2,
+        "unit": "limão(ões)"
+      },
+      {
+        "name": "Suco de limão",
+        "qty": 3,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Azeite extravirgem",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Salsa ou endro picado",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Alho amassado",
+        "qty": 2,
+        "unit": "dentes"
+      }
+    ],
+    "prep": "Emulsione bem as raspas e o suco de limão com o azeite, o alho e as ervas picadas. Use para temperar peixes, frutos do mar, codornas, frango ou legumes assados.",
+    "storage": "Conserva-se na geladeira por até 7 dias em recipiente de vidro bem tampado (evite potes metálicos que reagem à acidez cítrica)."
+  },
+  {
+    "id": "pasta-tomate-seco-ervas",
+    "name": "13. Pasta de Tomate Seco com Ervas",
+    "yield": 8,
+    "yieldLabel": "porções",
+    "fridge": "10 a 14 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Tomates secos",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Azeite do tomate seco ou extravirgem",
+        "qty": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Alho",
+        "qty": 2,
+        "unit": "dentes"
+      },
+      {
+        "name": "Manjericão ou orégano",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      },
+      {
+        "name": "Queijo parmesão ralado",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      }
+    ],
+    "prep": "Hidrate os tomates secos se estiverem muito firmes e bata no processador com o alho, as ervas, o parmesão e o azeite até obter uma pasta encorpada e saborosa.",
+    "storage": "Mantenha na geladeira em pote de vidro fechado com um fio de azeite por cima. Excelente para massas, recheios, carnes e torradas."
+  },
+  {
+    "id": "tempero-alho-poro-salsao",
+    "name": "14. Tempero Base de Alho-Poró e Salsão",
+    "yield": 10,
+    "yieldLabel": "cubos / porções",
+    "fridge": "5 a 7 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Alho-poró fatiado (parte branca e verde clara)",
+        "qty": 2,
+        "unit": "unidades"
+      },
+      {
+        "name": "Talos de salsão",
+        "qty": 2,
+        "unit": "talos"
+      },
+      {
+        "name": "Cebola média",
+        "qty": 1,
+        "unit": "unidade(s)"
+      },
+      {
+        "name": "Azeite ou manteiga",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      }
+    ],
+    "prep": "Processe o alho-poró, o salsão, a cebola e o azeite até formar uma pasta aromática uniforme. Ideal como fundo de panela para caldos, sopas, risotos e cremes.",
+    "storage": "Na geladeira dura de 5 a 7 dias em pote fechado; no freezer, congele em cubos ou placas por até 3 meses."
+  },
+  {
+    "id": "marinada-vinho-tinto-assados",
+    "name": "15. Marinada de Vinho Tinto e Especiarias",
+    "yield": 6,
+    "yieldLabel": "porções",
+    "fridge": "5 a 7 dias",
+    "freezer": "Até 2 meses",
+    "ingredients": [
+      {
+        "name": "Vinho tinto seco",
+        "qty": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Azeite",
+        "qty": 3,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Alho amassado",
+        "qty": 4,
+        "unit": "dentes"
+      },
+      {
+        "name": "Cebola picada",
+        "qty": 0.5,
+        "unit": "unidade(s)"
+      },
+      {
+        "name": "Folhas de louro",
+        "qty": 2,
+        "unit": "unidades"
+      },
+      {
+        "name": "Pimenta-do-reino em grãos",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Misture o vinho tinto, o azeite, o alho, a cebola, o louro e a pimenta-do-reino. Utilize para marinar carnes vermelhas, ragus, rabada ou assados longos.",
+    "storage": "Guarde na geladeira em vidro tampado por até 7 dias. Evite reutilizar marinada que já teve contato com carne crua sem ferver antes."
+  },
+  {
+    "id": "pasta-gengibre-alho-cozinha",
+    "name": "16. Pasta de Gengibre e Alho",
+    "yield": 12,
+    "yieldLabel": "cubos / porções",
+    "fridge": "14 a 21 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Gengibre fresco descascado",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Dentes de alho",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Óleo neutro ou de gergelim",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Sal",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Corte o gengibre em pedaços pequenos (sem fibras longas) e bata no processador junto com o alho, o óleo e o sal até virar uma pasta lisa e aromática.",
+    "storage": "Conserva-se bem na geladeira em pote hermético por até 3 semanas ou no freezer em cubos por até 3 meses. Ótima para refogados rápidos, carnes e molhos."
+  },
+  {
+    "id": "rub-defumado-churrasco-airfryer",
+    "name": "17. Tempero Seco (Rub) Defumado e Picante",
+    "yield": 12,
+    "yieldLabel": "porções",
+    "fridge": "Até 60 dias",
+    "freezer": "Até 6 meses",
+    "ingredients": [
+      {
+        "name": "Páprica defumada",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Alho em pó",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      },
+      {
+        "name": "Cebola em pó",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      },
+      {
+        "name": "Cominho moído",
+        "qty": 1,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Pimenta-do-reino moída",
+        "qty": 1,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Sal fino",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      }
+    ],
+    "prep": "Misture bem todas as especiarias secas em uma tigela até obter uma mistura homogênea. Aplique diretamente sobre carnes, costelinhas, frango ou legumes antes de assar ou grelhar.",
+    "storage": "Por ser uma mistura seca, mantém-se em pote hermético ao abrigo de luz e umidade por até 60 dias (ou mais no freezer, protegida de condensação)."
+  },
+  {
+    "id": "tempero-cominho-coentro-semente",
+    "name": "18. Tempero Aromático de Cominho e Coentro",
+    "yield": 10,
+    "yieldLabel": "porções",
+    "fridge": "Até 45 dias",
+    "freezer": "Até 6 meses",
+    "ingredients": [
+      {
+        "name": "Sementes de coentro",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Sementes de cominho",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      },
+      {
+        "name": "Pimenta-do-reino em grãos",
+        "qty": 1,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Açafrão-da-terra (cúrcuma) em pó",
+        "qty": 1,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Toste levemente as sementes inteiras em frigideira seca por 1 a 2 minutos até soltarem aroma. Deixe esfriar, moa finamente e misture a cúrcuma.",
+    "storage": "Guarde em pote de vidro bem vedado ao abrigo de luz e calor. Ideal para legumes assados, grãos, carnes e ensopados."
+  },
+  {
+    "id": "manteiga-composta-ervas-alho",
+    "name": "19. Manteiga Composta de Ervas e Alho",
+    "yield": 8,
+    "yieldLabel": "cubos / porções",
+    "fridge": "10 a 14 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Manteiga sem sal em ponto de pomada",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Salsinha e cebolinha picadas",
+        "qty": 2,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Alho bem picado ou ralado",
+        "qty": 2,
+        "unit": "dentes"
+      },
+      {
+        "name": "Raspas de limão",
+        "qty": 0.5,
+        "unit": "limão(ões)"
+      },
+      {
+        "name": "Sal",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Misture a manteiga macia com as ervas, o alho, as raspas de limão e o sal até ficar homogênea. Modele em rolinho com filme plástico ou distribua em forminhas.",
+    "storage": "Na geladeira dura até 14 dias; no freezer, até 3 meses. Perfeita para derreter sobre carnes grelhadas, peixes, pães ou massas quentes."
+  },
+  {
+    "id": "pasta-pimentao-assado-alho",
+    "name": "20. Pasta de Pimentão Assado e Alho",
+    "yield": 8,
+    "yieldLabel": "cubos / porções",
+    "fridge": "7 a 10 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Pimentões vermelhos assados e sem pele",
+        "qty": 2,
+        "unit": "unidades"
+      },
+      {
+        "name": "Alho",
+        "qty": 3,
+        "unit": "dentes"
+      },
+      {
+        "name": "Azeite extravirgem",
+        "qty": 4,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Vinagre balsâmico ou de maçã",
+        "qty": 1,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Sal",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Leve os pimentões ao fogo ou forno até escurecer a pele, abafe em saco ou tigela por 10 minutos, retire pele e sementes e bata com o alho, azeite, vinagre e sal.",
+    "storage": "Conserva-se na geladeira por 7 a 10 dias em pote de vidro fechado com fio de azeite, ou por até 3 meses no freezer em cubos."
+  },
+  {
+    "id": "marinada-citrica-ervas-frango-peixe",
+    "name": "21. Marinada Aromática de Limão, Alho e Louro",
+    "yield": 6,
+    "yieldLabel": "porções",
+    "fridge": "5 a 7 dias",
+    "freezer": "Até 2 meses",
+    "ingredients": [
+      {
+        "name": "Suco de limão",
+        "qty": 4,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Azeite",
+        "qty": 4,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Alho amassado",
+        "qty": 4,
+        "unit": "dentes"
+      },
+      {
+        "name": "Folhas de louro",
+        "qty": 2,
+        "unit": "unidades"
+      },
+      {
+        "name": "Orégano",
+        "qty": 1,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Pimenta-do-reino",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Misture todos os ingredientes até formar uma emulsão temperada. Utilize para marinar aves, peixes ou carnes brancas antes de grelhar ou assar.",
+    "storage": "Mantenha na geladeira em pote fechado por até 7 dias. Use recipientes de vidro ou plástico próprio para alimentos."
+  },
+  {
+    "id": "pasta-curry-caseiro-base",
+    "name": "22. Pasta de Especiarias Douradas (Curry Base)",
+    "yield": 10,
+    "yieldLabel": "cubos / porções",
+    "fridge": "14 a 21 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Cebola pequena picada",
+        "qty": 1,
+        "unit": "unidade(s)"
+      },
+      {
+        "name": "Alho",
+        "qty": 4,
+        "unit": "dentes"
+      },
+      {
+        "name": "Gengibre fresco ralado",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      },
+      {
+        "name": "Cúrcuma (açafrão-da-terra) em pó",
+        "qty": 1.5,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Cominho e coentro moídos",
+        "qty": 1.5,
+        "unit": "colher (chá)"
+      },
+      {
+        "name": "Óleo de coco ou azeite",
+        "qty": 3,
+        "unit": "colher(es) sopa"
+      }
+    ],
+    "prep": "Bata a cebola, o alho, o gengibre e o óleo até formar uma pasta; em seguida, incorpore a cúrcuma e o cominho com o coentro moído até ficar bem misturado.",
+    "storage": "Guarde na geladeira em pote de vidro fechado por até 3 semanas ou congele em cubos por até 3 meses. Ótima para ensopados, legumes, frango e arroz."
+  },
+  {
+    "id": "sal-temperado-ervas-desidratadas",
+    "name": "23. Sal Temperado com Ervas e Limão",
+    "yield": 15,
+    "yieldLabel": "porções",
+    "fridge": "Até 90 dias",
+    "freezer": "Até 6 meses",
+    "ingredients": [
+      {
+        "name": "Sal grosso ou fino",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Raspas secas de limão",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      },
+      {
+        "name": "Alecrim seco",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      },
+      {
+        "name": "Manjericão ou orégano seco",
+        "qty": 1,
+        "unit": "colher (sopa)"
+      }
+    ],
+    "prep": "Triture levemente o sal com as ervas secas e as raspas de limão até perfumar e uniformizar. Evite ingredientes frescos úmidos para não empedrar.",
+    "storage": "Armazene em pote hermético seco e longe da umidade. Perfeito para finalizar carnes, legumes assados, batatas e saladas."
+  },
+  {
+    "id": "pasta-alho-cebola-verde-refogado",
+    "name": "24. Refogado Base de Alho, Cebola e Cheiro-Verde",
+    "yield": 10,
+    "yieldLabel": "cubos / porções",
+    "fridge": "7 a 10 dias",
+    "freezer": "Até 3 meses",
+    "ingredients": [
+      {
+        "name": "Dentes de alho",
+        "qty": 6,
+        "unit": "dentes"
+      },
+      {
+        "name": "Cebola média",
+        "qty": 1,
+        "unit": "unidade(s)"
+      },
+      {
+        "name": "Cheiro-verde picado",
+        "qty": 1,
+        "unit": "xícara(s)"
+      },
+      {
+        "name": "Azeite ou óleo",
+        "qty": 4,
+        "unit": "colher(es) sopa"
+      },
+      {
+        "name": "Sal",
+        "qty": 1,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Processe todos os ingredientes até obter uma pasta homogênea. Use direto na panela aquecida para iniciar o refogado de feijão, arroz, carnes e legumes.",
+    "storage": "Na geladeira dura de 7 a 10 dias em pote fechado; no freezer, porcione em cubos ou placas e conserve por até 3 meses."
+  },
+  {
+    "id": "molho-base-ervas-azeite-finalizacao",
+    "name": "25. Azeite Aromatizado de Ervas e Alho",
+    "yield": 8,
+    "yieldLabel": "porções",
+    "fridge": "5 a 7 dias",
+    "freezer": "Até 2 meses",
+    "ingredients": [
+      {
+        "name": "Azeite extravirgem",
+        "qty": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Alho fatiado",
+        "qty": 3,
+        "unit": "dentes"
+      },
+      {
+        "name": "Ramos de alecrim e tomilho",
+        "qty": 4,
+        "unit": "ramos"
+      },
+      {
+        "name": "Pimenta-do-reino em grãos",
+        "qty": 0.5,
+        "unit": "colher (chá)"
+      }
+    ],
+    "prep": "Aqueça suavemente o azeite com o alho, as ervas e a pimenta em fogo bem baixo por 5 a 8 minutos sem deixar fritar ou dourar demais. Deixe esfriar e coe se desejar.",
+    "storage": "Por conter alho e ervas frescas, mantenha refrigerado em vidro fechado e consuma em até 7 dias por segurança alimentar (ou congele em cubos)."
+  }
+];
+    const CULINARC_CATALOG = [
+  {
+    "id": "cat-airfryer-legumes",
+    "category": "Air Fryer",
+    "title": "Legumes Assados na Air Fryer (Chuchu e Cenoura)",
+    "time": "180 °C • 20 a 60 min",
+    "summary": "Chuchu em cubos temperado com páprica defumada, pimenta, sal e azeite; cenoura temperada com cebola em pó, páprica doce e defumada, sal e azeite.",
+    "steps": "Escorra o excesso de água antes de levar ao cesto. Chuchu a 180 °C por até 60 min (40 min + 20 min) e cenoura a 180 °C por 20 min até ficar ao ponto."
+  },
+  {
+    "id": "cat-airfryer-codorna",
+    "category": "Air Fryer",
+    "title": "Codorna Temperada na Air Fryer / Brasa",
+    "time": "180–200 °C",
+    "summary": "Codornas limpas temperadas com alho, cebola, alecrim, louro, azeite, sal e pimenta (ou recheadas com carne moída, manteiga, pão, azeitonas, parmesão e ovos).",
+    "steps": "Marine previamente com ervas, alho e azeite para apurar o sabor e asse até dourar mantendo a carne suculenta por dentro."
+  },
+  {
+    "id": "cat-italiana-massas",
+    "category": "Italiana",
+    "title": "Massas Frescas, Nhoques e Ragùs",
+    "time": "Massa Básica, Açafrão, Batata, Cabotiã, Ragù de Cordeiro/Rabada",
+    "summary": "Massas com farinha e semolina de grano duro, nhoques (batata, semolina alla romana, mandioquinha, abóbora cabotiã) e ragùs lentos com vinho tinto, tomate pelado e ervas.",
+    "steps": "Descanse a massa fresca por pelo menos 20 min antes de cilindrar; nos ragùs, marine com vinho e ervas e cozinhe lentamente até ficar úmido."
+  },
+  {
+    "id": "cat-italiana-pratos",
+    "category": "Italiana",
+    "title": "Risotto allo Zafferano, Capeletti, Focaccia e Tiramisù",
+    "time": "Clássicos Regionais Italianos",
+    "summary": "Risotto allo Zafferano, Abobrinhas ao Forno, Capeletti à Romagnola e na Moranga, Leitão na Caçarola, Macarrão com Parma e Búfala, Shimeji com Gorgonzola, Focaccia e Tiramisù.",
+    "steps": "Prepare os fundos aromáticos e molhos no ponto exato de cremosidade e finalize com ervas frescas, azeite extravirgem ou queijos."
+  },
+  {
+    "id": "cat-americana-defumado",
+    "category": "Americana",
+    "title": "Estilo Americano Defumado (Bacon, Rub e Grelhados)",
+    "time": "Defumado & Assados",
+    "summary": "Combinações defumadas com bacon, páprica defumada, alho e cebola em pó, pimenta-do-reino e marinadas aromáticas para carnes, costelinhas, burgers e acompanhamentos.",
+    "steps": "Use o Tempero Defumado com Bacon ou o Rub Defumado direto na Calculadora de Temperos ao lado para ajustar as proporções pela quantidade de carne."
+  },
+  {
+    "id": "cat-bases-refogados",
+    "category": "Temperos & Bases",
+    "title": "Estrogonofe e Frango ao Molho Cremoso de Alho-Poró",
+    "time": "Bases do Dia a Dia",
+    "summary": "Carnes refogadas com pápricas, pimenta, sal, cebola ou alho-poró, finalizadas com requeijão/creme de leite e cheiro-verde.",
+    "steps": "Refogue os temperos base antes de adicionar o creme e finalize com salsinha e cebolinha fresca."
+  }
+];
 
-        <div class="form-group">
-            <label>Modo de Preparo</label>
-            <textarea id="newInstructions" rows="2" placeholder="Como bater ou misturar..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label>Dicas de Armazenamento</label>
-            <textarea id="newStorageTips" rows="2" placeholder="Recipientes ideais, cuidados com oxidação..."></textarea>
-        </div>
-
-        <div style="display:flex; gap:10px; justify-content:flex-end;">
-            <button type="button" class="secondary" onclick="closeModal()">Cancelar</button>
-            <button type="button" onclick="saveNewRecipe()">Salvar Receita</button>
-        </div>
-    </div>
-</div>
-
-<script>
-    const defaultRecipes = [
-        {
-            id: 'tempero-verde',
-            name: '1. Tempero Verde Caseiro',
-            baseYield: 7,
-            fridge: '7 a 10 dias (ou até 15 dias com 1 col. chá de sal)',
-            freezer: 'Até 3 meses',
-            instructions: 'Coloque todos os ingredientes no processador ou liquidificador e bata até formar uma pastinha homogênea. Use no arroz, feijão, carnes e refogados do dia a dia.',
-            storageTips: 'Na geladeira: pote de vidro esterilizado com um fio de azeite cobrindo a superfície para não escurecer. No freezer: congele em forminhas de gelo por 4h a 6h e transfira os cubos para um saco ziploc.',
-            ingredients: [
-                { name: 'Alho', amount: 4, unit: 'dentes' },
-                { name: 'Cebola média', amount: 0.5, unit: 'unidade(s)' },
-                { name: 'Pimenta-de-cheiro', amount: 2, unit: 'unidades' },
-                { name: 'Raspas de limão', amount: 1, unit: 'limão(ões)' },
-                { name: 'Pimenta-do-reino em grãos', amount: 1, unit: 'colher (chá)' },
-                { name: 'Cheiro-verde picado', amount: 1, unit: 'xícara(s)' },
-                { name: 'Azeite', amount: 100, unit: 'ml' }
-            ]
-        },
-        {
-            id: 'tempero-defumado',
-            name: '2. Tempero Defumado com Bacon',
-            baseYield: 10,
-            fridge: 'Até 15 dias',
-            freezer: 'Até 3 meses',
-            instructions: 'Processe o alho, a cebola, a páprica, o azeite e um pouco de sal. Acrescente o bacon em cubos por último e pulse algumas vezes para manter pedacinhos. Ideal para feijão e cozidos.',
-            storageTips: 'Como leva bacon curado e sal, dura um pouco mais na geladeira em pote hermético. Para congelar, molde em placa fina dentro de saco ziploc, marque os quadradinhos com as costas de uma faca e leve ao freezer.',
-            ingredients: [
-                { name: 'Alho', amount: 5, unit: 'dentes' },
-                { name: 'Cebola média', amount: 0.5, unit: 'unidade(s)' },
-                { name: 'Páprica defumada', amount: 1, unit: 'colher (sopa)' },
-                { name: 'Bacon sem couro em cubos', amount: 150, unit: 'g' },
-                { name: 'Azeite', amount: 2, unit: 'colher(es) sopa' },
-                { name: 'Sal (comece com pouco)', amount: 0.5, unit: 'colher (chá)' }
-            ]
-        },
-        {
-            id: 'mirepoix-pratico',
-            name: '3. Mirepoix Prático (Base Aromática)',
-            baseYield: 12,
-            fridge: '5 a 7 dias',
-            freezer: 'Até 3 meses',
-            instructions: 'Processe a cebola, as cenouras e o salsão juntamente com o óleo até ficar bem triturado. Use como base aromática para refogar carnes, sopas, molhos e ensopados.',
-            storageTips: 'Por conter vegetais frescos ricos em água e nenhum sal, fermenta mais rápido na geladeira (use colher sempre limpa e seca). Excelente para porcionar em formas de gelo e congelar.',
-            ingredients: [
-                { name: 'Cebola grande', amount: 1, unit: 'unidade(s)' },
-                { name: 'Cenouras médias', amount: 2, unit: 'unidades' },
-                { name: 'Talos de salsão', amount: 2, unit: 'talos' },
-                { name: 'Óleo', amount: 2, unit: 'colher(es) sopa' }
-            ]
-        }
-    ];
-
-    let customRecipes = JSON.parse(localStorage.getItem('meusTemperosCustom')) || [];
-    let recipes = [...defaultRecipes, ...customRecipes];
+    const STORAGE_KEY = "culinarc_calculadora_temperos_v1";
+    let recipes = [];
     let currentRecipeIndex = 0;
-    let currentMultiplier = 1;
+    let scaleFactor = 1;
+    let activeCategory = "Todas";
 
-    function init() {
-        renderSelect();
-        loadRecipe();
+    function loadRecipes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(INITIAL_RECIPES));
     }
 
-    function renderSelect() {
-        const select = document.getElementById('recipeSelect');
-        select.innerHTML = '';
-        recipes.forEach((rec, index) => {
-            const opt = document.createElement('option');
-            opt.value = index;
-            opt.textContent = rec.name;
-            select.appendChild(opt);
+    function saveRecipes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+      } catch (e) {}
+    }
+
+    function formatNumberPT(num) {
+      if (!isFinite(num)) return "0";
+      const rounded = Math.round(num * 100) / 100;
+      return Number.isInteger(rounded) ? String(rounded) : String(rounded).replace(".", ",");
+    }
+
+    function parseNumberPT(val) {
+      if (typeof val === "number") return val;
+      const cleaned = String(val).trim().replace(",", ".");
+      const parsed = parseFloat(cleaned);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function populateSelect() {
+      const select = document.getElementById("recipeSelect");
+      select.innerHTML = "";
+      recipes.forEach((rec, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = rec.name;
+        if (idx === currentRecipeIndex) opt.selected = true;
+        select.appendChild(opt);
+      });
+      document.getElementById("recipeCountLabel").textContent = `${recipes.length} temperos`;
+    }
+
+    function renderRecipe() {
+      const rec = recipes[currentRecipeIndex];
+      if (!rec) return;
+
+      const scaleLabel = formatNumberPT(scaleFactor);
+      document.getElementById("resetScaleBtn").textContent = `Base (${scaleLabel}x)`;
+      document.getElementById("proportionText").textContent = `⚖️ Proporção: ${scaleLabel}x`;
+
+      const computedYield = (rec.yield || 1) * scaleFactor;
+      const yLabel = rec.yieldLabel || "cubos / porções";
+      document.getElementById("yieldText").textContent = `🧊 Rende aprox.: ${formatNumberPT(computedYield)} ${yLabel}`;
+
+      document.getElementById("fridgeText").textContent = rec.fridge || "7 a 10 dias";
+      document.getElementById("freezerText").textContent = rec.freezer || "Até 3 meses";
+      document.getElementById("prepText").textContent = rec.prep || "";
+      document.getElementById("storageText").textContent = rec.storage || "";
+
+      const container = document.getElementById("ingredientsContainer");
+      container.innerHTML = "";
+
+      rec.ingredients.forEach((ing) => {
+        const row = document.createElement("div");
+        row.className = "ingredient-row";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "ingredient-name";
+        nameEl.textContent = ing.name;
+
+        const inputEl = document.createElement("input");
+        inputEl.type = "text";
+        inputEl.inputMode = "decimal";
+        inputEl.className = "qty-input";
+        inputEl.value = formatNumberPT(ing.qty * scaleFactor);
+
+        inputEl.addEventListener("change", () => {
+          const newVal = parseNumberPT(inputEl.value);
+          if (ing.qty > 0 && newVal > 0) {
+            scaleFactor = newVal / ing.qty;
+          } else if (newVal <= 0) {
+            scaleFactor = 0;
+          }
+          renderRecipe();
         });
-        select.value = currentRecipeIndex;
+
+        inputEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            inputEl.blur();
+          }
+        });
+
+        const unitEl = document.createElement("div");
+        unitEl.className = "unit-label";
+        unitEl.textContent = ing.unit || "";
+
+        row.appendChild(nameEl);
+        row.appendChild(inputEl);
+        row.appendChild(unitEl);
+        container.appendChild(row);
+      });
     }
 
-    function loadRecipe() {
-        currentRecipeIndex = parseInt(document.getElementById('recipeSelect').value);
-        currentMultiplier = 1;
-        renderRecipeDetails();
+    function renderCatalog() {
+      const container = document.getElementById("catalogCardsContainer");
+      container.innerHTML = "";
+      const filtered = activeCategory === "Todas"
+        ? CULINARC_CATALOG
+        : CULINARC_CATALOG.filter((item) => item.category === activeCategory);
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "recipe-hub-card";
+        card.innerHTML = `
+          <div class="recipe-hub-top">
+            <span class="cat-tag">${item.category}</span>
+            <span class="meta-tag">${item.time}</span>
+          </div>
+          <h4>${item.title}</h4>
+          <p>${item.summary}</p>
+          <div class="recipe-hub-step"><strong>Preparo:</strong> ${item.steps}</div>
+        `;
+        container.appendChild(card);
+      });
     }
 
-    function resetMultiplier() {
-        currentMultiplier = 1;
-        renderRecipeDetails();
-    }
+    function addBuilderRow(name = "", qty = "", unit = "") {
+      const container = document.getElementById("builderIngredients");
+      const row = document.createElement("div");
+      row.className = "ing-builder-row";
 
-    function recalculate(changedIndex, newValue) {
-        const val = parseFloat(newValue);
-        if (isNaN(val) || val < 0) return;
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "form-control b-name";
+      nameInput.placeholder = "Ingrediente";
+      nameInput.value = name;
 
-        const baseAmount = recipes[currentRecipeIndex].ingredients[changedIndex].amount;
-        currentMultiplier = val / baseAmount;
-        renderRecipeDetails(changedIndex);
-    }
+      const qtyInput = document.createElement("input");
+      qtyInput.type = "text";
+      qtyInput.inputMode = "decimal";
+      qtyInput.className = "form-control b-qty";
+      qtyInput.placeholder = "Qtd";
+      qtyInput.value = qty;
 
-    function formatNumber(num) {
-        return Math.round(num * 100) / 100;
-    }
+      const unitInput = document.createElement("input");
+      unitInput.type = "text";
+      unitInput.className = "form-control b-unit";
+      unitInput.placeholder = "Unidade (ex: g, ml)";
+      unitInput.value = unit;
 
-    function renderRecipeDetails(skipIndex = -1) {
-        const rec = recipes[currentRecipeIndex];
-        
-        document.getElementById('multiplierDisplay').textContent = formatNumber(currentMultiplier) + 'x';
-        document.getElementById('yieldDisplay').textContent = Math.round(rec.baseYield * currentMultiplier) + ' cubos / porções';
-        document.getElementById('fridgeDisplay').textContent = rec.fridge;
-        document.getElementById('freezerDisplay').textContent = rec.freezer;
-        document.getElementById('recipeInstructions').textContent = rec.instructions;
-        document.getElementById('recipeStorageTips').textContent = rec.storageTips;
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn-remove-ing";
+      delBtn.textContent = "✕";
+      delBtn.addEventListener("click", () => {
+        if (container.children.length > 1) row.remove();
+      });
 
-        const list = document.getElementById('ingredientsList');
-        
-        if (skipIndex === -1) {
-            list.innerHTML = '';
-            rec.ingredients.forEach((ing, idx) => {
-                const row = document.createElement('div');
-                row.className = 'ingredient-row';
-                row.innerHTML = `
-                    <span class="ing-name">${ing.name}</span>
-                    <div class="ing-input-group">
-                        <input type="number" step="any" min="0" class="ing-input" id="ing-input-${idx}" 
-                               value="${formatNumber(ing.amount * currentMultiplier)}" 
-                               oninput="recalculate(${idx}, this.value)">
-                        <span class="ing-unit">${ing.unit}</span>
-                    </div>
-                `;
-                list.appendChild(row);
-            });
-        } else {
-            rec.ingredients.forEach((ing, idx) => {
-                if (idx !== skipIndex) {
-                    const input = document.getElementById(`ing-input-${idx}`);
-                    if (input) {
-                        input.value = formatNumber(ing.amount * currentMultiplier);
-                    }
-                }
-            });
-        }
-
-        const delContainer = document.getElementById('deleteBtnContainer');
-        if (currentRecipeIndex >= defaultRecipes.length) {
-            delContainer.innerHTML = `<button class="danger" onclick="deleteCurrentRecipe()">Excluir Receita</button>`;
-        } else {
-            delContainer.innerHTML = '';
-        }
+      row.appendChild(nameInput);
+      row.appendChild(qtyInput);
+      row.appendChild(unitInput);
+      row.appendChild(delBtn);
+      container.appendChild(row);
     }
 
     function openModal() {
-        document.getElementById('newName').value = '';
-        document.getElementById('newInstructions').value = '';
-        document.getElementById('newStorageTips').value = '';
-        document.getElementById('newIngredientsContainer').innerHTML = '';
-        addIngredientField();
-        addIngredientField();
-        document.getElementById('recipeModal').classList.add('active');
+      document.getElementById("newRecipeForm").reset();
+      document.getElementById("newYield").value = "8";
+      document.getElementById("newFridge").value = "7 a 10 dias";
+      document.getElementById("newFreezer").value = "Até 3 meses";
+      const builder = document.getElementById("builderIngredients");
+      builder.innerHTML = "";
+      addBuilderRow("", "", "unidade(s)");
+      addBuilderRow("", "", "g");
+      document.getElementById("modalBackdrop").classList.add("open");
     }
 
     function closeModal() {
-        document.getElementById('recipeModal').classList.remove('active');
+      document.getElementById("modalBackdrop").classList.remove("open");
     }
 
-    function addIngredientField() {
-        const container = document.getElementById('newIngredientsContainer');
-        const div = document.createElement('div');
-        div.className = 'new-ing-row';
-        div.innerHTML = `
-            <input type="text" placeholder="Ingrediente" class="n-name" style="flex:2;">
-            <input type="number" step="any" placeholder="Qtd" class="n-amt" style="flex:1;">
-            <input type="text" placeholder="Unidade" class="n-unit" style="flex:1;">
-        `;
-        container.appendChild(div);
-    }
-
-    function saveNewRecipe() {
-        const name = document.getElementById('newName').value.trim();
-        const baseYield = parseFloat(document.getElementById('newYield').value) || 8;
-        const fridge = document.getElementById('newFridge').value.trim() || '7 a 10 dias';
-        const freezer = document.getElementById('newFreezer').value.trim() || 'Até 3 meses';
-        const instructions = document.getElementById('newInstructions').value.trim() || 'Processe todos os ingredientes até homogeneizar.';
-        const storageTips = document.getElementById('newStorageTips').value.trim() || 'Armazene em pote hermético na geladeira ou em forminhas de gelo no freezer.';
-
-        const names = document.querySelectorAll('.n-name');
-        const amts = document.querySelectorAll('.n-amt');
-        const units = document.querySelectorAll('.n-unit');
-
-        const ingredients = [];
-        for (let i = 0; i < names.length; i++) {
-            const iName = names[i].value.trim();
-            const iAmt = parseFloat(amts[i].value);
-            const iUnit = units[i].value.trim();
-            if (iName && !isNaN(iAmt) && iAmt > 0) {
-                ingredients.push({ name: iName, amount: iAmt, unit: iUnit });
-            }
-        }
-
-        if (!name || ingredients.length === 0) {
-            alert('Preencha o nome da receita e pelo menos um ingrediente válido!');
-            return;
-        }
-
-        const newRec = {
-            id: 'custom-' + Date.now(),
-            name,
-            baseYield,
-            fridge,
-            freezer,
-            instructions,
-            storageTips,
-            ingredients
-        };
-
-        customRecipes.push(newRec);
-        localStorage.setItem('meusTemperosCustom', JSON.stringify(customRecipes));
-        recipes = [...defaultRecipes, ...customRecipes];
-        
-        currentRecipeIndex = recipes.length - 1;
-        renderSelect();
-        loadRecipe();
-        closeModal();
-    }
-
-    function deleteCurrentRecipe() {
-        if (confirm('Tem certeza que deseja excluir esta receita?')) {
-            const customIdx = currentRecipeIndex - defaultRecipes.length;
-            customRecipes.splice(customIdx, 1);
-            localStorage.setItem('meusTemperosCustom', JSON.stringify(customRecipes));
-            recipes = [...defaultRecipes, ...customRecipes];
-            currentRecipeIndex = 0;
-            renderSelect();
-            loadRecipe();
-        }
-    }
-
-    // PWA Service Worker & Install Prompt
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
-    }
-
-    let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        const banner = document.getElementById('installBanner');
-        banner.style.display = 'flex';
-        document.getElementById('installBtn').addEventListener('click', () => {
-            banner.style.display = 'none';
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
-        });
+    document.getElementById("toggleBoxBtn").addEventListener("click", () => {
+      const content = document.getElementById("calcBoxContent");
+      const btn = document.getElementById("toggleBoxBtn");
+      const isHidden = content.classList.toggle("collapsed-body");
+      btn.textContent = isHidden ? "Expandir" : "Minimizar";
     });
 
-    init();
-</script>
+    document.querySelectorAll("#categoryPills .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryPills .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("recipeSelect").addEventListener("change", (e) => {
+      currentRecipeIndex = parseInt(e.target.value, 10) || 0;
+      scaleFactor = 1;
+      renderRecipe();
+    });
+
+    document.getElementById("resetScaleBtn").addEventListener("click", () => {
+      scaleFactor = 1;
+      renderRecipe();
+    });
+
+    document.getElementById("openModalBtn").addEventListener("click", openModal);
+    document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+    document.getElementById("addIngRowBtn").addEventListener("click", () => addBuilderRow());
+
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("modalBackdrop")) closeModal();
+    });
+
+    document.getElementById("newRecipeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rawTitle = document.getElementById("newName").value.trim();
+      if (!rawTitle) return;
+
+      const nextNum = recipes.length + 1;
+      const formattedTitle = /^\d+\./.test(rawTitle) ? rawTitle : `${nextNum}. ${rawTitle}`;
+      const yieldVal = parseNumberPT(document.getElementById("newYield").value) || 8;
+      const fridgeVal = document.getElementById("newFridge").value.trim() || "7 a 10 dias";
+      const freezerVal = document.getElementById("newFreezer").value.trim() || "Até 3 meses";
+      const prepVal = document.getElementById("newPrep").value.trim();
+      const storageVal = document.getElementById("newStorage").value.trim() || "Armazene em pote limpo e bem fechado na geladeira ou porcione em cubos no freezer.";
+
+      const rows = Array.from(document.querySelectorAll("#builderIngredients .ing-builder-row"));
+      const ingredients = [];
+      rows.forEach((r) => {
+        const iName = r.querySelector(".b-name").value.trim();
+        const iQty = parseNumberPT(r.querySelector(".b-qty").value);
+        const iUnit = r.querySelector(".b-unit").value.trim() || "unidade(s)";
+        if (iName) {
+          ingredients.push({
+            name: iName,
+            qty: iQty > 0 ? iQty : 1,
+            unit: iUnit
+          });
+        }
+      });
+
+      if (ingredients.length === 0) {
+        alert("Adicione pelo menos um ingrediente.");
+        return;
+      }
+
+      recipes.push({
+        id: "custom-" + Date.now(),
+        name: formattedTitle,
+        yield: yieldVal,
+        yieldLabel: "cubos / porções",
+        fridge: fridgeVal,
+        freezer: freezerVal,
+        ingredients,
+        prep: prepVal,
+        storage: storageVal
+      });
+
+      saveRecipes();
+      currentRecipeIndex = recipes.length - 1;
+      scaleFactor = 1;
+      populateSelect();
+      renderRecipe();
+      closeModal();
+    });
+
+    document.getElementById("restoreDefaultBtn").addEventListener("click", () => {
+      if (confirm("Deseja restaurar as 25 receitas padrão da Calculadora de Temperos?")) {
+        recipes = JSON.parse(JSON.stringify(INITIAL_RECIPES));
+        saveRecipes();
+        currentRecipeIndex = 0;
+        scaleFactor = 1;
+        populateSelect();
+        renderRecipe();
+      }
+    });
+
+    recipes = loadRecipes();
+    populateSelect();
+    renderRecipe();
+    renderCatalog();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
