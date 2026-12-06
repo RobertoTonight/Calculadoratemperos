@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Culinarc • Receitas & Calculadora de Temperos</title>
+  <title>Culinarc • Calculadora de Temperos</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2e6f34" />
   <style>
     :root {
       --bg-page: #eceeed;
@@ -41,33 +43,25 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 16px 12px 44px;
+      padding: 16px 12px 36px;
     }
 
     .culinarc-shell {
       max-width: 470px;
       margin: 0 auto;
     }
-    .single-box-wrap {
-      width: 100%;
-    }
 
     .hub-topbar {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
 
     .hub-brand h1 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--primary);
       display: flex;
@@ -76,49 +70,11 @@
     }
 
     .hub-brand p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-sub);
       margin-top: 2px;
     }
 
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-muted);
-      color: var(--text-main);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .pill-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .hub-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      .hub-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Boxzinho da Calculadora de Temperos dentro do Culinarc */
     .calc-box-wrapper {
       background: #f5f7f6;
       border: 1.5px solid #c9d5cd;
@@ -157,13 +113,17 @@
       cursor: pointer;
     }
 
+    .collapsed-body {
+      display: none;
+    }
+
     .header {
       text-align: center;
       margin-bottom: 12px;
     }
 
     .header h2 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: -0.02em;
@@ -196,7 +156,7 @@
     select#recipeSelect {
       width: 100%;
       padding: 10px 32px 10px 11px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-main);
       background-color: #ffffff;
@@ -229,6 +189,10 @@
       cursor: pointer;
     }
 
+    .badge-base:hover {
+      background-color: var(--slate-btn-hover);
+    }
+
     .action-row {
       display: flex;
       gap: 8px;
@@ -244,7 +208,7 @@
       border: none;
       border-radius: 7px;
       padding: 8px 13px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -262,6 +226,12 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .counter-pill {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      font-weight: 600;
     }
 
     .main-card {
@@ -394,86 +364,6 @@
       margin-top: 12px;
     }
 
-    /* Coluna de Receitas do Culinarc */
-    .recipes-column {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .section-col-header {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .section-col-header h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .section-col-header p {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      margin-top: 2px;
-    }
-
-    .recipe-hub-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-
-    .recipe-hub-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .cat-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--bg-muted);
-      color: var(--primary);
-    }
-
-    .meta-tag {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .recipe-hub-card h4 {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 5px;
-    }
-
-    .recipe-hub-card p {
-      font-size: 0.83rem;
-      color: var(--text-sub);
-      line-height: 1.42;
-      margin-bottom: 6px;
-    }
-
-    .recipe-hub-step {
-      font-size: 0.8rem;
-      color: var(--text-main);
-      background: var(--bg-muted);
-      padding: 8px 10px;
-      border-radius: 8px;
-      line-height: 1.38;
-    }
-
     /* Modal */
     .modal-backdrop {
       display: none;
@@ -593,96 +483,81 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .counter-pill {
-      font-size: 0.75rem;
-      color: var(--text-sub);
-      font-weight: 600;
-    }
-
-    .collapsed-body {
-      display: none;
-    }
   </style>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#2e6f34" />
 </head>
 <body>
   <div class="culinarc-shell">
     <div class="hub-topbar">
       <div class="hub-brand">
         <h1>🍳 Culinarc</h1>
-        <p>Central de receitas com o box da Calculadora de Temperos integrado</p>
+        <p>Box da Calculadora de Temperos integrado</p>
       </div>
     </div>
 
-    <div class="single-box-wrap">
-      <!-- Boxzinho da Calculadora de Temperos dentro do Culinarc -->
-      <aside class="calc-box-wrapper" id="calcBox" aria-label="Box da Calculadora de Temperos">
-        <div class="calc-box-badge-top">
-          <span class="box-tag">Box • Calculadora de Temperos</span>
-          <button type="button" class="toggle-collapse-btn" id="toggleBoxBtn">Minimizar</button>
+    <aside class="calc-box-wrapper" id="calcBox" aria-label="Box da Calculadora de Temperos">
+      <div class="calc-box-badge-top">
+        <span class="box-tag">Box • Calculadora de Temperos</span>
+        <button type="button" class="toggle-collapse-btn" id="toggleBoxBtn">Minimizar</button>
+      </div>
+
+      <div id="calcBoxContent">
+        <div class="header">
+          <h2>🌿 Calculadora de Temperos</h2>
+          <p>Ajuste proporções pelo que você tem em casa e consulte validades</p>
         </div>
 
-        <div id="calcBoxContent">
-          <div class="header">
-            <h2>🌿 Calculadora de Temperos</h2>
-            <p>Ajuste proporções pelo que você tem em casa e consulte validades</p>
+        <div class="controls-top">
+          <div class="select-wrapper">
+            <select id="recipeSelect" aria-label="Selecionar receita de tempero"></select>
+            <span class="select-arrow">▼</span>
           </div>
+          <button type="button" class="badge-base" id="resetScaleBtn" title="Clique para voltar à proporção Base (1x)">
+            Base (1x)
+          </button>
+        </div>
 
-          <div class="controls-top">
-            <div class="select-wrapper">
-              <select id="recipeSelect" aria-label="Selecionar receita de tempero"></select>
-              <span class="select-arrow">▼</span>
-            </div>
-            <button type="button" class="badge-base" id="resetScaleBtn" title="Clique para voltar à proporção Base (1x)">
-              Base (1x)
-            </button>
-          </div>
-
-          <div class="action-row">
-            <button type="button" class="btn-add" id="openModalBtn">+ Nova Receita</button>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span class="counter-pill" id="recipeCountLabel">25 temperos</span>
-              <button type="button" class="btn-secondary-sm" id="restoreDefaultBtn">Restaurar</button>
-            </div>
-          </div>
-
-          <div class="main-card">
-            <div class="summary-banner">
-              <div id="proportionText">⚖️ Proporção: 1x</div>
-              <div id="yieldText">🧊 Rende aprox.: 7 cubos / porções</div>
-            </div>
-
-            <div class="validity-card validity-fridge">
-              <div class="validity-title">❄️ Na Geladeira</div>
-              <div class="validity-desc" id="fridgeText"></div>
-            </div>
-
-            <div class="validity-card validity-freezer">
-              <div class="validity-title">🧊 No Freezer / Congelador</div>
-              <div class="validity-desc" id="freezerText"></div>
-            </div>
-
-            <div class="tip-box">
-              💡 <strong>Cálculo Automático:</strong> Altere qualquer quantidade abaixo (ex: mude a cebola para 2) e o restante será recalculado na hora.
-            </div>
-
-            <div class="ingredients-list" id="ingredientsContainer"></div>
-
-            <div class="section-block">
-              <div class="section-title">🍲 Modo de Preparo:</div>
-              <div class="section-text" id="prepText"></div>
-            </div>
-
-            <div class="storage-box">
-              <div class="section-title">🛡️ Dicas de Armazenamento e Segurança:</div>
-              <div class="section-text" id="storageText"></div>
-            </div>
+        <div class="action-row">
+          <button type="button" class="btn-add" id="openModalBtn">+ Nova Receita</button>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="counter-pill" id="recipeCountLabel">25 temperos</span>
+            <button type="button" class="btn-secondary-sm" id="restoreDefaultBtn">Restaurar</button>
           </div>
         </div>
-      </aside>
-    </div>
+
+        <div class="main-card">
+          <div class="summary-banner">
+            <div id="proportionText">⚖️ Proporção: 1x</div>
+            <div id="yieldText">🧊 Rende aprox.: 7 cubos / porções</div>
+          </div>
+
+          <div class="validity-card validity-fridge">
+            <div class="validity-title">❄️ Na Geladeira</div>
+            <div class="validity-desc" id="fridgeText"></div>
+          </div>
+
+          <div class="validity-card validity-freezer">
+            <div class="validity-title">🧊 No Freezer / Congelador</div>
+            <div class="validity-desc" id="freezerText"></div>
+          </div>
+
+          <div class="tip-box">
+            💡 <strong>Cálculo Automático:</strong> Altere qualquer quantidade abaixo (ex: mude a cebola para 2) e o restante será recalculado na hora.
+          </div>
+
+          <div class="ingredients-list" id="ingredientsContainer"></div>
+
+          <div class="section-block">
+            <div class="section-title">🍲 Modo de Preparo:</div>
+            <div class="section-text" id="prepText"></div>
+          </div>
+
+          <div class="storage-box">
+            <div class="section-title">🛡️ Dicas de Armazenamento e Segurança:</div>
+            <div class="section-text" id="storageText"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
   </div>
 
   <!-- Modal Adicionar Nova Receita -->
@@ -1663,62 +1538,10 @@
     "storage": "Por conter alho e ervas frescas, mantenha refrigerado em vidro fechado e consuma em até 7 dias por segurança alimentar (ou congele em cubos)."
   }
 ];
-    const CULINARC_CATALOG = [
-  {
-    "id": "cat-airfryer-legumes",
-    "category": "Air Fryer",
-    "title": "Legumes Assados na Air Fryer (Chuchu e Cenoura)",
-    "time": "180 °C • 20 a 60 min",
-    "summary": "Chuchu em cubos temperado com páprica defumada, pimenta, sal e azeite; cenoura temperada com cebola em pó, páprica doce e defumada, sal e azeite.",
-    "steps": "Escorra o excesso de água antes de levar ao cesto. Chuchu a 180 °C por até 60 min (40 min + 20 min) e cenoura a 180 °C por 20 min até ficar ao ponto."
-  },
-  {
-    "id": "cat-airfryer-codorna",
-    "category": "Air Fryer",
-    "title": "Codorna Temperada na Air Fryer / Brasa",
-    "time": "180–200 °C",
-    "summary": "Codornas limpas temperadas com alho, cebola, alecrim, louro, azeite, sal e pimenta (ou recheadas com carne moída, manteiga, pão, azeitonas, parmesão e ovos).",
-    "steps": "Marine previamente com ervas, alho e azeite para apurar o sabor e asse até dourar mantendo a carne suculenta por dentro."
-  },
-  {
-    "id": "cat-italiana-massas",
-    "category": "Italiana",
-    "title": "Massas Frescas, Nhoques e Ragùs",
-    "time": "Massa Básica, Açafrão, Batata, Cabotiã, Ragù de Cordeiro/Rabada",
-    "summary": "Massas com farinha e semolina de grano duro, nhoques (batata, semolina alla romana, mandioquinha, abóbora cabotiã) e ragùs lentos com vinho tinto, tomate pelado e ervas.",
-    "steps": "Descanse a massa fresca por pelo menos 20 min antes de cilindrar; nos ragùs, marine com vinho e ervas e cozinhe lentamente até ficar úmido."
-  },
-  {
-    "id": "cat-italiana-pratos",
-    "category": "Italiana",
-    "title": "Risotto allo Zafferano, Capeletti, Focaccia e Tiramisù",
-    "time": "Clássicos Regionais Italianos",
-    "summary": "Risotto allo Zafferano, Abobrinhas ao Forno, Capeletti à Romagnola e na Moranga, Leitão na Caçarola, Macarrão com Parma e Búfala, Shimeji com Gorgonzola, Focaccia e Tiramisù.",
-    "steps": "Prepare os fundos aromáticos e molhos no ponto exato de cremosidade e finalize com ervas frescas, azeite extravirgem ou queijos."
-  },
-  {
-    "id": "cat-americana-defumado",
-    "category": "Americana",
-    "title": "Estilo Americano Defumado (Bacon, Rub e Grelhados)",
-    "time": "Defumado & Assados",
-    "summary": "Combinações defumadas com bacon, páprica defumada, alho e cebola em pó, pimenta-do-reino e marinadas aromáticas para carnes, costelinhas, burgers e acompanhamentos.",
-    "steps": "Use o Tempero Defumado com Bacon ou o Rub Defumado direto na Calculadora de Temperos ao lado para ajustar as proporções pela quantidade de carne."
-  },
-  {
-    "id": "cat-bases-refogados",
-    "category": "Temperos & Bases",
-    "title": "Estrogonofe e Frango ao Molho Cremoso de Alho-Poró",
-    "time": "Bases do Dia a Dia",
-    "summary": "Carnes refogadas com pápricas, pimenta, sal, cebola ou alho-poró, finalizadas com requeijão/creme de leite e cheiro-verde.",
-    "steps": "Refogue os temperos base antes de adicionar o creme e finalize com salsinha e cebolinha fresca."
-  }
-];
-
-    const STORAGE_KEY = "culinarc_calculadora_temperos_v1";
+    const STORAGE_KEY = "culinarc_calculadora_temperos_clean_v4";
     let recipes = [];
     let currentRecipeIndex = 0;
     let scaleFactor = 1;
-    let activeCategory = "Todas";
 
     function loadRecipes() {
       try {
@@ -1827,29 +1650,6 @@
       });
     }
 
-    function renderCatalog_unused() {
-      const container = document.getElementById("catalogCardsContainer");
-      container.innerHTML = "";
-      const filtered = activeCategory === "Todas"
-        ? CULINARC_CATALOG
-        : CULINARC_CATALOG.filter((item) => item.category === activeCategory);
-
-      filtered.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "recipe-hub-card";
-        card.innerHTML = `
-          <div class="recipe-hub-top">
-            <span class="cat-tag">${item.category}</span>
-            <span class="meta-tag">${item.time}</span>
-          </div>
-          <h4>${item.title}</h4>
-          <p>${item.summary}</p>
-          <div class="recipe-hub-step"><strong>Preparo:</strong> ${item.steps}</div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
     function addBuilderRow(name = "", qty = "", unit = "") {
       const container = document.getElementById("builderIngredients");
       const row = document.createElement("div");
@@ -1910,14 +1710,6 @@
       const btn = document.getElementById("toggleBoxBtn");
       const isHidden = content.classList.toggle("collapsed-body");
       btn.textContent = isHidden ? "Expandir" : "Minimizar";
-    });
-
-    document.querySelectorAll("#categoryPills .pill-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#categoryPills .pill-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.dataset.cat;
-          });
     });
 
     document.getElementById("recipeSelect").addEventListener("change", (e) => {
