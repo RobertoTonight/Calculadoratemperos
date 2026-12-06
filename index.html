@@ -363,7 +363,6 @@
       margin-top: 12px;
     }
 
-    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -485,7 +484,7 @@
   </style>
 </head>
 <body>
-  <div class="culinarc-shell">
+  <div class="culinarc-shell" id="culinarcShell">
     <div class="hub-topbar">
       <div class="hub-brand">
         <h1>🍳 Culinarc</h1>
@@ -523,7 +522,7 @@
           </div>
         </div>
 
-        <div class="main-card">
+        <div class="main-card" id="mainCard">
           <div class="summary-banner">
             <div id="proportionText">⚖️ Proporção: 1x</div>
             <div id="yieldText">🧊 Rende aprox.: 7 cubos / porções</div>
@@ -550,7 +549,7 @@
             <div class="section-text" id="prepText"></div>
           </div>
 
-          <div class="storage-box">
+          <div class="storage-box" id="storageBox">
             <div class="section-title">🛡️ Dicas de Armazenamento e Segurança:</div>
             <div class="section-text" id="storageText"></div>
           </div>
@@ -1537,10 +1536,38 @@
     "storage": "Por conter alho e ervas frescas, mantenha refrigerado em vidro fechado e consuma em até 7 dias por segurança alimentar (ou congele em cubos)."
   }
 ];
-    const STORAGE_KEY = "culinarc_calculadora_temperos_clean_v5";
+    const STORAGE_KEY = "culinarc_calculadora_temperos_strict_v6";
     let recipes = [];
     let currentRecipeIndex = 0;
     let scaleFactor = 1;
+
+    function pruneExtraSections() {
+      const shell = document.getElementById("culinarcShell");
+      if (shell) {
+        Array.from(shell.children).forEach((child) => {
+          if (!child.classList.contains("hub-topbar") && child.id !== "calcBox") {
+            child.remove();
+          }
+        });
+      }
+      const mainCard = document.getElementById("mainCard");
+      if (mainCard) {
+        const allowed = new Set([
+          "summary-banner",
+          "validity-card",
+          "tip-box",
+          "ingredients-list",
+          "section-block",
+          "storage-box"
+        ]);
+        Array.from(mainCard.children).forEach((child) => {
+          const hasAllowedClass = Array.from(child.classList).some((c) => allowed.has(c));
+          if (!hasAllowedClass) {
+            child.remove();
+          }
+        });
+      }
+    }
 
     function loadRecipes() {
       try {
@@ -1588,6 +1615,7 @@
     }
 
     function renderRecipe() {
+      pruneExtraSections();
       const rec = recipes[currentRecipeIndex];
       if (!rec) return;
 
@@ -1647,6 +1675,7 @@
         row.appendChild(unitEl);
         container.appendChild(row);
       });
+      pruneExtraSections();
     }
 
     function addBuilderRow(name = "", qty = "", unit = "") {

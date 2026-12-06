@@ -1,3 +1,3 @@
-# Culinarc • Calculadora de Temperos (v5)
+# Culinarc • Calculadora de Temperos (v6)
 
-Pacote limpo onde a página termina diretamente em **Dicas de Armazenamento e Segurança**, sem nenhuma lista de receitas embaixo.
+Versão limpa sem seção de receitas embaixo.
