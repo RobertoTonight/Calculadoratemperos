@@ -1,3 +1,3 @@
-# Culinarc • Box Calculadora de Temperos (v4 Clean)
+# Culinarc • Calculadora de Temperos (v5)
 
-Versão limpa sem nenhuma lista de receitas abaixo: começa no cabeçalho do Culinarc, exibe o box da Calculadora de Temperos e termina nas Dicas de Armazenamento e Segurança.
+Pacote limpo onde a página termina diretamente em **Dicas de Armazenamento e Segurança**, sem nenhuma lista de receitas embaixo.

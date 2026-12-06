@@ -1,7 +1,7 @@
 {
-  "name": "Culinarc • Receitas & Temperos",
+  "name": "Culinarc • Calculadora de Temperos",
   "short_name": "Culinarc",
-  "description": "Central de receitas (Air Fryer, Italiana, Americana) com box da Calculadora de Temperos integrado.",
+  "description": "Box da Calculadora de Temperos integrado ao Culinarc.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#eceeed",
