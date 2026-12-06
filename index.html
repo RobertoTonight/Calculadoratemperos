@@ -485,19 +485,7 @@
 </head>
 <body>
   <div class="culinarc-shell" id="culinarcShell">
-    <div class="hub-topbar">
-      <div class="hub-brand">
-        <h1>🍳 Culinarc</h1>
-        <p>Box da Calculadora de Temperos integrado</p>
-      </div>
-    </div>
-
     <aside class="calc-box-wrapper" id="calcBox" aria-label="Box da Calculadora de Temperos">
-      <div class="calc-box-badge-top">
-        <span class="box-tag">Box • Calculadora de Temperos</span>
-        <button type="button" class="toggle-collapse-btn" id="toggleBoxBtn">Minimizar</button>
-      </div>
-
       <div id="calcBoxContent">
         <div class="header">
           <h2>🌿 Calculadora de Temperos</h2>
@@ -1545,7 +1533,7 @@
       const shell = document.getElementById("culinarcShell");
       if (shell) {
         Array.from(shell.children).forEach((child) => {
-          if (!child.classList.contains("hub-topbar") && child.id !== "calcBox") {
+          if (child.id !== "calcBox") {
             child.remove();
           }
         });
@@ -1732,13 +1720,6 @@
     function closeModal() {
       document.getElementById("modalBackdrop").classList.remove("open");
     }
-
-    document.getElementById("toggleBoxBtn").addEventListener("click", () => {
-      const content = document.getElementById("calcBoxContent");
-      const btn = document.getElementById("toggleBoxBtn");
-      const isHidden = content.classList.toggle("collapsed-body");
-      btn.textContent = isHidden ? "Expandir" : "Minimizar";
-    });
 
     document.getElementById("recipeSelect").addEventListener("change", (e) => {
       currentRecipeIndex = parseInt(e.target.value, 10) || 0;

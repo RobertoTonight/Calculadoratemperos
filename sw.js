@@ -1,4 +1,4 @@
-const CACHE_NAME = 'culinarc-temperos-v5';
+const CACHE_NAME = 'culinarc-temperos-v7';
 const ASSETS = [
   './',
   './index.html',
