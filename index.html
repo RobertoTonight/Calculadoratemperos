@@ -45,8 +45,11 @@
     }
 
     .culinarc-shell {
-      max-width: 960px;
+      max-width: 470px;
       margin: 0 auto;
+    }
+    .single-box-wrap {
+      width: 100%;
     }
 
     .hub-topbar {
@@ -611,16 +614,9 @@
         <h1>🍳 Culinarc</h1>
         <p>Central de receitas com o box da Calculadora de Temperos integrado</p>
       </div>
-      <div class="filter-pills" id="categoryPills">
-        <button type="button" class="pill-btn active" data-cat="Todas">Todas</button>
-        <button type="button" class="pill-btn" data-cat="Air Fryer">Air Fryer</button>
-        <button type="button" class="pill-btn" data-cat="Italiana">Italiana</button>
-        <button type="button" class="pill-btn" data-cat="Americana">Americana</button>
-        <button type="button" class="pill-btn" data-cat="Temperos & Bases">Temperos & Bases</button>
-      </div>
     </div>
 
-    <div class="hub-grid">
+    <div class="single-box-wrap">
       <!-- Boxzinho da Calculadora de Temperos dentro do Culinarc -->
       <aside class="calc-box-wrapper" id="calcBox" aria-label="Box da Calculadora de Temperos">
         <div class="calc-box-badge-top">
@@ -686,15 +682,6 @@
           </div>
         </div>
       </aside>
-
-      <!-- Lista de Receitas do Culinarc -->
-      <section class="recipes-column" id="recipesListColumn">
-        <div class="section-col-header">
-          <h3>📖 Receitas no Culinarc</h3>
-          <p>Filtre por estilo (Air Fryer, Italiana, Americana) enquanto ajusta seus temperos no box ao lado.</p>
-        </div>
-        <div id="catalogCardsContainer"></div>
-      </section>
     </div>
   </div>
 
@@ -1840,7 +1827,7 @@
       });
     }
 
-    function renderCatalog() {
+    function renderCatalog_unused() {
       const container = document.getElementById("catalogCardsContainer");
       container.innerHTML = "";
       const filtered = activeCategory === "Todas"
@@ -1930,8 +1917,7 @@
         document.querySelectorAll("#categoryPills .pill-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeCategory = btn.dataset.cat;
-        renderCatalog();
-      });
+          });
     });
 
     document.getElementById("recipeSelect").addEventListener("change", (e) => {
@@ -2020,7 +2006,6 @@
     recipes = loadRecipes();
     populateSelect();
     renderRecipe();
-    renderCatalog();
   </script>
   <script>
     if ('serviceWorker' in navigator) {
